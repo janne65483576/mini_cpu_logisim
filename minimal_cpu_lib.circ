@@ -1,0 +1,478 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="4.1.0" version="1.0">
+  This file is intended to be loaded by Logisim-evolution v4.1.0(https://github.com/logisim-evolution/).
+
+  <lib desc="#Wiring" name="0">
+    <tool name="Pin">
+      <a name="appearance" val="classic"/>
+    </tool>
+    <tool name="Constant">
+      <a name="value" val="0x0"/>
+      <a name="width" val="8"/>
+    </tool>
+  </lib>
+  <lib desc="#Gates" name="1"/>
+  <lib desc="#Plexers" name="2"/>
+  <lib desc="#Arithmetic" name="3"/>
+  <lib desc="#FPArithmetic" name="4"/>
+  <lib desc="#Memory" name="5"/>
+  <lib desc="#I/O" name="6"/>
+  <lib desc="#TTL" name="7"/>
+  <lib desc="#TCL" name="8"/>
+  <lib desc="#Base" name="9"/>
+  <lib desc="#BFH-Praktika" name="10"/>
+  <lib desc="#Input/Output-Extra" name="11"/>
+  <lib desc="#Soc" name="12"/>
+  <main name="alu"/>
+  <options>
+    <a name="gateUndefined" val="ignore"/>
+    <a name="simlimit" val="1000"/>
+    <a name="simrand" val="0"/>
+  </options>
+  <mappings>
+    <tool lib="9" map="Button2" name="Poke Tool"/>
+    <tool lib="9" map="Button3" name="Menu Tool"/>
+    <tool lib="9" map="Ctrl Button1" name="Menu Tool"/>
+  </mappings>
+  <toolbar>
+    <tool lib="9" name="Poke Tool"/>
+    <tool lib="9" name="Edit Tool"/>
+    <tool lib="9" name="Wiring Tool"/>
+    <tool lib="9" name="Text Tool"/>
+    <sep/>
+    <tool lib="0" name="Pin"/>
+    <tool lib="0" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="type" val="output"/>
+    </tool>
+    <sep/>
+    <tool lib="1" name="NOT Gate"/>
+    <tool lib="1" name="AND Gate"/>
+    <tool lib="1" name="OR Gate"/>
+    <tool lib="1" name="XOR Gate"/>
+    <tool lib="1" name="NAND Gate"/>
+    <tool lib="1" name="NOR Gate"/>
+    <sep/>
+    <tool lib="5" name="D Flip-Flop"/>
+    <tool lib="5" name="Register"/>
+  </toolbar>
+  <circuit name="alu">
+    <a name="appearance" val="custom"/>
+    <a name="circuit" val="alu"/>
+    <a name="circuitnamedboxfixedsize" val="true"/>
+    <a name="simulationFrequency" val="1.0"/>
+    <appear>
+      <rect fill="none" height="60" stroke="#000000" width="120" x="50" y="50"/>
+      <text dominant-baseline="central" font-family="SansSerif" font-size="12" text-anchor="middle" x="108" y="64">ALU</text>
+      <circ-anchor facing="east" x="170" y="50"/>
+      <circ-port dir="in" pin="420,220" x="50" y="60"/>
+      <circ-port dir="in" pin="420,240" x="50" y="100"/>
+      <circ-port dir="in" pin="640,180" x="70" y="50"/>
+      <circ-port dir="out" pin="560,210" x="150" y="50"/>
+      <circ-port dir="out" pin="690,250" x="170" y="80"/>
+      <circ-port dir="out" pin="700,180" x="130" y="50"/>
+      <circ-port dir="out" pin="730,290" x="160" y="50"/>
+    </appear>
+    <comp lib="0" loc="(420,220)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="label" val="a"/>
+      <a name="labelfont" val="SansSerif bold 10"/>
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="0" loc="(420,240)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="label" val="b"/>
+      <a name="labelfont" val="SansSerif bold 10"/>
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="0" loc="(560,210)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="carry"/>
+      <a name="labelfont" val="SansSerif bold 10"/>
+      <a name="type" val="output"/>
+    </comp>
+    <comp lib="0" loc="(640,180)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="label" val="opcode"/>
+      <a name="labelfont" val="SansSerif bold 10"/>
+      <a name="width" val="2"/>
+    </comp>
+    <comp lib="0" loc="(650,180)" name="Splitter">
+      <a name="appear" val="center"/>
+      <a name="bit0" val="none"/>
+      <a name="bit1" val="0"/>
+      <a name="fanout" val="1"/>
+    </comp>
+    <comp lib="0" loc="(690,250)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="result"/>
+      <a name="labelfont" val="SansSerif bold 10"/>
+      <a name="type" val="output"/>
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="0" loc="(690,300)" name="Constant">
+      <a name="value" val="0x0"/>
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="0" loc="(700,180)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="write_carry"/>
+      <a name="labelfont" val="SansSerif bold 10"/>
+      <a name="type" val="output"/>
+    </comp>
+    <comp lib="0" loc="(730,290)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="zero"/>
+      <a name="labelfont" val="SansSerif bold 10"/>
+      <a name="type" val="output"/>
+    </comp>
+    <comp lib="1" loc="(500,340)" name="OR Gate">
+      <a name="size" val="30"/>
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="1" loc="(500,380)" name="AND Gate">
+      <a name="size" val="30"/>
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="1" loc="(560,210)" name="OR Gate">
+      <a name="size" val="30"/>
+    </comp>
+    <comp lib="1" loc="(700,180)" name="NOT Gate"/>
+    <comp lib="2" loc="(670,250)" name="Multiplexer">
+      <a name="select" val="2"/>
+      <a name="selloc" val="tr"/>
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="3" loc="(500,230)" name="Adder"/>
+    <comp lib="3" loc="(500,290)" name="Subtractor"/>
+    <comp lib="3" loc="(730,290)" name="Comparator"/>
+    <wire from="(420,220)" to="(450,220)"/>
+    <wire from="(420,240)" to="(440,240)"/>
+    <wire from="(440,240)" to="(440,300)"/>
+    <wire from="(440,240)" to="(460,240)"/>
+    <wire from="(440,300)" to="(440,350)"/>
+    <wire from="(440,300)" to="(460,300)"/>
+    <wire from="(440,350)" to="(440,390)"/>
+    <wire from="(440,350)" to="(470,350)"/>
+    <wire from="(440,390)" to="(470,390)"/>
+    <wire from="(450,220)" to="(450,280)"/>
+    <wire from="(450,220)" to="(460,220)"/>
+    <wire from="(450,280)" to="(450,330)"/>
+    <wire from="(450,280)" to="(460,280)"/>
+    <wire from="(450,330)" to="(450,370)"/>
+    <wire from="(450,330)" to="(470,330)"/>
+    <wire from="(450,370)" to="(470,370)"/>
+    <wire from="(480,250)" to="(480,260)"/>
+    <wire from="(480,260)" to="(510,260)"/>
+    <wire from="(480,310)" to="(480,320)"/>
+    <wire from="(480,320)" to="(520,320)"/>
+    <wire from="(500,230)" to="(630,230)"/>
+    <wire from="(500,290)" to="(530,290)"/>
+    <wire from="(500,340)" to="(540,340)"/>
+    <wire from="(500,380)" to="(550,380)"/>
+    <wire from="(510,200)" to="(510,260)"/>
+    <wire from="(510,200)" to="(530,200)"/>
+    <wire from="(520,220)" to="(520,320)"/>
+    <wire from="(520,220)" to="(530,220)"/>
+    <wire from="(530,240)" to="(530,290)"/>
+    <wire from="(530,240)" to="(630,240)"/>
+    <wire from="(540,250)" to="(540,340)"/>
+    <wire from="(540,250)" to="(630,250)"/>
+    <wire from="(550,260)" to="(550,380)"/>
+    <wire from="(550,260)" to="(630,260)"/>
+    <wire from="(640,180)" to="(650,180)"/>
+    <wire from="(650,180)" to="(650,230)"/>
+    <wire from="(670,250)" to="(680,250)"/>
+    <wire from="(680,250)" to="(680,280)"/>
+    <wire from="(680,250)" to="(690,250)"/>
+    <wire from="(680,280)" to="(690,280)"/>
+  </circuit>
+  <circuit name="memory">
+    <a name="appearance" val="custom"/>
+    <a name="circuit" val="memory"/>
+    <a name="circuitnamedboxfixedsize" val="true"/>
+    <a name="simulationFrequency" val="1.0"/>
+    <appear>
+      <rect fill="none" height="110" stroke="#000000" width="140" x="50" y="50"/>
+      <text dominant-baseline="central" font-family="SansSerif" font-size="12" text-anchor="middle" x="118" y="64">memory</text>
+      <circ-anchor facing="east" x="190" y="50"/>
+      <circ-port dir="in" pin="340,230" x="50" y="150"/>
+      <circ-port dir="in" pin="340,300" x="50" y="60"/>
+      <circ-port dir="in" pin="360,200" x="50" y="80"/>
+      <circ-port dir="out" pin="600,280" x="190" y="60"/>
+    </appear>
+    <comp lib="0" loc="(340,230)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="label" val="write"/>
+      <a name="labelfont" val="SansSerif bold 10"/>
+    </comp>
+    <comp lib="0" loc="(340,250)" name="Constant">
+      <a name="value" val="0x0"/>
+    </comp>
+    <comp lib="0" loc="(340,270)" name="Clock">
+      <a name="appearance" val="NewPins"/>
+    </comp>
+    <comp lib="0" loc="(340,300)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="label" val="data_in"/>
+      <a name="labelfont" val="SansSerif bold 10"/>
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="0" loc="(360,200)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="label" val="address"/>
+      <a name="labelfont" val="SansSerif bold 10"/>
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="0" loc="(600,280)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="data_out"/>
+      <a name="labelfont" val="SansSerif bold 10"/>
+      <a name="type" val="output"/>
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="5" loc="(360,190)" name="RAM">
+      <a name="appearance" val="logisim_evolution"/>
+    </comp>
+    <wire from="(340,230)" to="(340,240)"/>
+    <wire from="(340,240)" to="(360,240)"/>
+    <wire from="(340,250)" to="(360,250)"/>
+    <wire from="(340,260)" to="(340,270)"/>
+    <wire from="(340,260)" to="(360,260)"/>
+    <wire from="(340,300)" to="(350,300)"/>
+    <wire from="(350,280)" to="(350,300)"/>
+    <wire from="(350,280)" to="(360,280)"/>
+  </circuit>
+  <circuit name="register_file">
+    <a name="appearance" val="custom"/>
+    <a name="circuit" val="register_file"/>
+    <a name="circuitnamedboxfixedsize" val="true"/>
+    <a name="simulationFrequency" val="1.0"/>
+    <appear>
+      <rect fill="none" height="110" stroke="#000000" width="120" x="50" y="50"/>
+      <text dominant-baseline="central" font-family="SansSerif" font-size="12" text-anchor="middle" x="109" y="64">register_file</text>
+      <circ-anchor facing="east" x="170" y="50"/>
+      <circ-port dir="in" pin="330,330" x="120" y="160"/>
+      <circ-port dir="in" pin="340,350" x="130" y="160"/>
+      <circ-port dir="in" pin="390,210" x="60" y="50"/>
+      <circ-port dir="in" pin="390,250" x="140" y="160"/>
+      <circ-port dir="in" pin="710,280" x="50" y="70"/>
+      <circ-port dir="in" pin="710,350" x="50" y="110"/>
+      <circ-port dir="out" pin="580,660" x="170" y="70"/>
+      <circ-port dir="out" pin="580,680" x="170" y="110"/>
+    </appear>
+    <comp lib="0" loc="(330,330)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="label" val="we"/>
+      <a name="labelfont" val="SansSerif bold 10"/>
+    </comp>
+    <comp lib="0" loc="(340,350)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="label" val="write_index"/>
+      <a name="labelfont" val="SansSerif bold 10"/>
+      <a name="width" val="2"/>
+    </comp>
+    <comp lib="0" loc="(390,210)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="label" val="res"/>
+      <a name="labelfont" val="SansSerif bold 10"/>
+    </comp>
+    <comp lib="0" loc="(390,230)" name="Clock">
+      <a name="appearance" val="NewPins"/>
+    </comp>
+    <comp lib="0" loc="(390,250)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="label" val="write_data"/>
+      <a name="labelfont" val="SansSerif bold 10"/>
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="0" loc="(580,660)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="read_data_2"/>
+      <a name="labelfont" val="SansSerif bold 10"/>
+      <a name="type" val="output"/>
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="0" loc="(580,680)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="read_data_1"/>
+      <a name="labelfont" val="SansSerif bold 10"/>
+      <a name="type" val="output"/>
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="0" loc="(710,280)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="read_index_1"/>
+      <a name="labelfont" val="SansSerif bold 10"/>
+      <a name="width" val="2"/>
+    </comp>
+    <comp lib="0" loc="(710,350)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="read_index_2"/>
+      <a name="labelfont" val="SansSerif bold 10"/>
+      <a name="width" val="2"/>
+    </comp>
+    <comp lib="1" loc="(560,260)" name="Controlled Buffer">
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="1" loc="(560,290)" name="Controlled Buffer">
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="1" loc="(560,370)" name="Controlled Buffer">
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="1" loc="(560,400)" name="Controlled Buffer">
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="1" loc="(560,480)" name="Controlled Buffer">
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="1" loc="(560,510)" name="Controlled Buffer">
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="1" loc="(560,590)" name="Controlled Buffer">
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="1" loc="(560,620)" name="Controlled Buffer">
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="2" loc="(360,320)" name="Decoder">
+      <a name="select" val="2"/>
+    </comp>
+    <comp lib="2" loc="(700,270)" name="Decoder">
+      <a name="enable" val="false"/>
+      <a name="facing" val="west"/>
+      <a name="select" val="2"/>
+    </comp>
+    <comp lib="2" loc="(700,340)" name="Decoder">
+      <a name="enable" val="false"/>
+      <a name="facing" val="west"/>
+      <a name="select" val="2"/>
+    </comp>
+    <comp lib="5" loc="(460,230)" name="Register">
+      <a name="appearance" val="logisim_evolution"/>
+    </comp>
+    <comp lib="5" loc="(460,340)" name="Register">
+      <a name="appearance" val="logisim_evolution"/>
+    </comp>
+    <comp lib="5" loc="(460,450)" name="Register">
+      <a name="appearance" val="logisim_evolution"/>
+    </comp>
+    <comp lib="5" loc="(460,560)" name="Register">
+      <a name="appearance" val="logisim_evolution"/>
+    </comp>
+    <wire from="(330,330)" to="(350,330)"/>
+    <wire from="(340,350)" to="(360,350)"/>
+    <wire from="(350,320)" to="(350,330)"/>
+    <wire from="(360,320)" to="(360,350)"/>
+    <wire from="(380,280)" to="(460,280)"/>
+    <wire from="(380,290)" to="(410,290)"/>
+    <wire from="(380,300)" to="(400,300)"/>
+    <wire from="(380,310)" to="(390,310)"/>
+    <wire from="(390,210)" to="(450,210)"/>
+    <wire from="(390,230)" to="(440,230)"/>
+    <wire from="(390,250)" to="(430,250)"/>
+    <wire from="(390,310)" to="(390,610)"/>
+    <wire from="(390,610)" to="(460,610)"/>
+    <wire from="(400,300)" to="(400,500)"/>
+    <wire from="(400,500)" to="(460,500)"/>
+    <wire from="(410,290)" to="(410,390)"/>
+    <wire from="(410,390)" to="(460,390)"/>
+    <wire from="(430,250)" to="(430,260)"/>
+    <wire from="(430,260)" to="(430,370)"/>
+    <wire from="(430,260)" to="(460,260)"/>
+    <wire from="(430,370)" to="(430,480)"/>
+    <wire from="(430,370)" to="(460,370)"/>
+    <wire from="(430,480)" to="(430,590)"/>
+    <wire from="(430,480)" to="(460,480)"/>
+    <wire from="(430,590)" to="(460,590)"/>
+    <wire from="(440,230)" to="(440,300)"/>
+    <wire from="(440,300)" to="(440,410)"/>
+    <wire from="(440,300)" to="(460,300)"/>
+    <wire from="(440,410)" to="(440,520)"/>
+    <wire from="(440,410)" to="(460,410)"/>
+    <wire from="(440,520)" to="(440,630)"/>
+    <wire from="(440,520)" to="(460,520)"/>
+    <wire from="(440,630)" to="(460,630)"/>
+    <wire from="(450,210)" to="(450,330)"/>
+    <wire from="(450,330)" to="(450,440)"/>
+    <wire from="(450,330)" to="(490,330)"/>
+    <wire from="(450,440)" to="(450,550)"/>
+    <wire from="(450,440)" to="(490,440)"/>
+    <wire from="(450,550)" to="(450,660)"/>
+    <wire from="(450,550)" to="(490,550)"/>
+    <wire from="(450,660)" to="(490,660)"/>
+    <wire from="(490,320)" to="(490,330)"/>
+    <wire from="(490,430)" to="(490,440)"/>
+    <wire from="(490,540)" to="(490,550)"/>
+    <wire from="(490,650)" to="(490,660)"/>
+    <wire from="(520,260)" to="(530,260)"/>
+    <wire from="(520,370)" to="(530,370)"/>
+    <wire from="(520,480)" to="(530,480)"/>
+    <wire from="(520,590)" to="(530,590)"/>
+    <wire from="(530,260)" to="(530,290)"/>
+    <wire from="(530,260)" to="(540,260)"/>
+    <wire from="(530,290)" to="(540,290)"/>
+    <wire from="(530,370)" to="(530,400)"/>
+    <wire from="(530,370)" to="(540,370)"/>
+    <wire from="(530,400)" to="(540,400)"/>
+    <wire from="(530,480)" to="(530,510)"/>
+    <wire from="(530,480)" to="(540,480)"/>
+    <wire from="(530,510)" to="(540,510)"/>
+    <wire from="(530,590)" to="(530,620)"/>
+    <wire from="(530,590)" to="(540,590)"/>
+    <wire from="(530,620)" to="(540,620)"/>
+    <wire from="(550,270)" to="(600,270)"/>
+    <wire from="(550,300)" to="(680,300)"/>
+    <wire from="(550,380)" to="(610,380)"/>
+    <wire from="(550,410)" to="(650,410)"/>
+    <wire from="(550,490)" to="(620,490)"/>
+    <wire from="(550,520)" to="(660,520)"/>
+    <wire from="(550,600)" to="(630,600)"/>
+    <wire from="(550,630)" to="(670,630)"/>
+    <wire from="(560,260)" to="(570,260)"/>
+    <wire from="(560,290)" to="(580,290)"/>
+    <wire from="(560,370)" to="(570,370)"/>
+    <wire from="(560,400)" to="(580,400)"/>
+    <wire from="(560,480)" to="(570,480)"/>
+    <wire from="(560,510)" to="(580,510)"/>
+    <wire from="(560,590)" to="(570,590)"/>
+    <wire from="(560,620)" to="(580,620)"/>
+    <wire from="(570,260)" to="(570,370)"/>
+    <wire from="(570,370)" to="(570,480)"/>
+    <wire from="(570,480)" to="(570,590)"/>
+    <wire from="(570,590)" to="(570,680)"/>
+    <wire from="(570,680)" to="(580,680)"/>
+    <wire from="(580,290)" to="(580,400)"/>
+    <wire from="(580,400)" to="(580,510)"/>
+    <wire from="(580,510)" to="(580,620)"/>
+    <wire from="(580,620)" to="(580,660)"/>
+    <wire from="(600,230)" to="(600,270)"/>
+    <wire from="(600,230)" to="(680,230)"/>
+    <wire from="(610,240)" to="(610,380)"/>
+    <wire from="(610,240)" to="(680,240)"/>
+    <wire from="(620,250)" to="(620,490)"/>
+    <wire from="(620,250)" to="(680,250)"/>
+    <wire from="(630,260)" to="(630,600)"/>
+    <wire from="(630,260)" to="(680,260)"/>
+    <wire from="(650,310)" to="(650,410)"/>
+    <wire from="(650,310)" to="(680,310)"/>
+    <wire from="(660,320)" to="(660,520)"/>
+    <wire from="(660,320)" to="(680,320)"/>
+    <wire from="(670,330)" to="(670,630)"/>
+    <wire from="(670,330)" to="(680,330)"/>
+    <wire from="(700,270)" to="(700,280)"/>
+    <wire from="(700,280)" to="(710,280)"/>
+    <wire from="(700,340)" to="(700,350)"/>
+    <wire from="(700,350)" to="(710,350)"/>
+  </circuit>
+</project>
